@@ -1,0 +1,3 @@
+refdes,pad,net,signal,function,direction,safe_state,note
+D1,1,GND,GND,земля,power,N/A: питание не управляется прошивкой,
+D1,2,SIG,LED_DRV,светодиод,out,low,

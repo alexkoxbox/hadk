@@ -1,0 +1,7 @@
+{
+ "schema": 2,
+ "adopted": "2.1",
+ "layer": 1,
+ "scope": ["pcb", "mcu"],
+ "rules": {}
+}

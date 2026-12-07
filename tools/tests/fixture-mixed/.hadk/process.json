@@ -1,0 +1,8 @@
+{
+ "schema": 2,
+ "adopted": "3.0",
+ "layer": 1,
+ "scope": ["pcb"],
+ "document_locale": "en",
+ "rules": {}
+}

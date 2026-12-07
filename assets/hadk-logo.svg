@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="title desc">
+<title id="title">HADK logo</title><desc id="desc">Geometric hardware engineering monogram on a dark technical grid, with HADK wordmark in white and copper orange.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#101a21"/><stop offset="1" stop-color="#070d12"/></linearGradient>
+<pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#7893a0" stroke-opacity=".13" stroke-width="1"/></pattern>
+<linearGradient id="copper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffae50"/><stop offset="1" stop-color="#e47c21"/></linearGradient></defs>
+<rect width="512" height="512" rx="32" fill="url(#bg)"/><rect width="512" height="512" rx="32" fill="url(#grid)"/>
+<rect x="60" y="57" width="392" height="323" rx="54" fill="none" stroke="#9fb2bc" stroke-opacity=".46" stroke-width="2"/>
+<path d="M256 38V400M41 218H471" stroke="#a9c1c9" stroke-opacity=".18" stroke-width="1"/>
+<path d="M112 123v183m0 -91h107m0 -92v183" stroke="#f1f5f7" stroke-width="44" fill="none" stroke-linejoin="miter"/>
+<path d="M286 123v183m126 -183 -126 104 128 80" stroke="url(#copper)" stroke-width="44" fill="none" stroke-linecap="square" stroke-linejoin="miter"/>
+<g fill="#f0a14a"><circle cx="112" cy="103" r="6"/><circle cx="219" cy="103" r="6"/><circle cx="412" cy="103" r="6"/><circle cx="413" cy="325" r="6"/></g>
+<path d="M76 398H436" stroke="#ef912f" stroke-width="2"/>
+<text x="256" y="468" font-family="Arial,Helvetica,sans-serif" font-size="74" font-weight="800" text-anchor="middle" letter-spacing="-3"><tspan fill="#f4f6f8">HAD</tspan><tspan fill="#f18e2f">K</tspan></text>
+</svg>

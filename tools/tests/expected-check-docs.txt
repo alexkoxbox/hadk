@@ -1,0 +1,35 @@
+# check-docs tests/fixture · gate A/schematic
+rules: core X.Y.Z · adopted 2.0 · layer 1 · scope all · docs ru · tailored 0 · new-as-hints 9
+!! NEW CRITICAL RULE fw.pinmap works as a hint until adopted is raised (/hw:update)
+!! NEW CRITICAL RULE gate.a-platform works as a hint until adopted is raised (/hw:update)
+!! NEW CRITICAL RULE practice.safe-state works as a hint until adopted is raised (/hw:update)
+docs.crosswalk         PASS 1
+baseline.target-2      WARN 1
+docs.presence          MISSING 2 · PASS 3
+icd.port               FAIL 2 · PASS 4
+icd.ctrl               PASS 2
+icd.ind                FAIL 1 · PASS 2
+icd.svc                N/A 1 · PASS 1
+icd.if                 PASS 1
+icd.vision             FAIL 1 · PASS 3
+req.refs               FAIL 1
+docs.na-reason         FAIL 1
+decisions.index        WARN 1
+adr.frozen             MISSING 1
+
+Open:
+  FAIL    icd.port/PORT/PORT-03: empty or placeholder: Connector MPN
+  FAIL    icd.port/PORT/PORT-05: empty or placeholder: TEST
+  FAIL    icd.ind/IND/IND-02: empty or placeholder: TEST
+  FAIL    icd.vision/vision/out: vision says 2, the ICD has 1
+  FAIL    req.refs/PORT-04→REQ-IO-099: not in requirements
+  FAIL    docs.na-reason/interfaces:11/port.test: N/A without a reason (write 'N/A: reason of 3+ words')
+  MISSING docs.presence/architecture: no docs/architecture.md
+  MISSING docs.presence/register: no docs/register.md
+  MISSING adr.frozen/docs/adr/0001-fixture.md: no body baseline — after the owner accepts it: check-docs.py --freeze-adr
+
+Hints (tailored, not blocking):
+  WARN    baseline.target-2/A: [hint] --target needed: platform, schematic
+  WARN    decisions.index/decisions.md: [hint] 1 accepted ADR(s), but no decision index (templates/decisions.md)
+
+RESULT: OPEN (9 FAIL/MISSING)

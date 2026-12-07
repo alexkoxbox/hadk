@@ -1,0 +1,11 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {"hooks": [{"type": "command", "command": "env PATH=/usr/bin:/bin:/usr/local/bin:/opt/homebrew/bin python3 -I \"${CLAUDE_PLUGIN_ROOT}/tools/hooks/session-start.py\"", "timeout": 5}]}
+    ],
+    "PreToolUse": [
+      {"matcher": "Edit|Write|MultiEdit|NotebookEdit",
+       "hooks": [{"type": "command", "command": "env PATH=/usr/bin:/bin:/usr/local/bin:/opt/homebrew/bin python3 -I \"${CLAUDE_PLUGIN_ROOT}/tools/hooks/adr-guard.py\"", "timeout": 5}]}
+    ]
+  }
+}

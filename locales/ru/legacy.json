@@ -1,0 +1,521 @@
+{
+ "schema": 1,
+ "locale": "ru",
+ "name": "legacy-ru (2.x vocabulary, frozen)",
+ "aliases": {
+  "columns": {
+   "icd.port": {
+    "port.function": [
+     "Функция"
+    ],
+    "port.direction": [
+     "Направление"
+    ],
+    "port.level": [
+     "Уровень/пределы"
+    ],
+    "port.connector": [
+     "Разъём MPN"
+    ],
+    "port.net": [
+     "Цепь"
+    ]
+   },
+   "icd.ctrl": {
+    "ctrl.function": [
+     "Функция для пользователя"
+    ],
+    "ctrl.type": [
+     "Тип и MPN"
+    ],
+    "ctrl.node": [
+     "Узел схемы / привязка FW"
+    ]
+   },
+   "icd.ind": {
+    "ind.shows": [
+     "Что показывает (шина/режим/ошибка)"
+    ],
+    "ind.where": [
+     "Где (панель/плата)"
+    ],
+    "ind.net": [
+     "Цепь"
+    ]
+   },
+   "icd.svc": {
+    "svc.purpose": [
+     "Назначение (программирование/тест/insert/калибровка)"
+    ],
+    "svc.connector": [
+     "Разъём/пады"
+    ],
+    "svc.access": [
+     "Доступ в собранном приборе"
+    ]
+   },
+   "icd.if": {
+    "if.route": [
+     "Откуда → куда"
+    ],
+    "if.pinout": [
+     "Распиновка (сигналы/цепи)"
+    ],
+    "if.connector": [
+     "Разъём + ответная MPN"
+    ],
+    "if.pair-status": [
+     "Статус пары (кандидат/проверено)"
+    ]
+   },
+   "req.main": {
+    "req.text": [
+     "Требование"
+    ],
+    "req.priority": [
+     "Приоритет (крит./важн./желат.)",
+     "приоритет*"
+    ],
+    "req.method": [
+     "Метод"
+    ],
+    "req.criterion": [
+     "Критерий и условия",
+     "критерий*"
+    ],
+    "req.status": [
+     "Статус"
+    ]
+   },
+   "req.trace": {
+    "trace.source": [
+     "Источник (сценарий/решение)"
+    ],
+    "trace.evidence": [
+     "Доказательство (в as-built)"
+    ]
+   },
+   "test.tests": {
+    "test.method": [
+     "Метод"
+    ],
+    "test.conditions": [
+     "Условия (сигнал, нагрузка, полоса, прибор)"
+    ],
+    "test.limit": [
+     "Предел"
+    ],
+    "test.evidence": [
+     "Доказательство"
+    ]
+   },
+   "test.bringup": {
+    "bringup.step": [
+     "Шаг"
+    ],
+    "bringup.what": [
+     "Что"
+    ],
+    "bringup.setup": [
+     "Setup (БП, лимит тока, что отсоединено/подключено)"
+    ],
+    "bringup.point": [
+     "Точка / reference GND"
+    ],
+    "bringup.expect": [
+     "Ожидание"
+    ],
+    "bringup.stop": [
+     "Стоп-условие"
+    ],
+    "bringup.next": [
+     "Следующий разрешённый шаг"
+    ]
+   },
+   "test.fw": {
+    "fwtest.level": [
+     "Уровень"
+    ],
+    "fwtest.what": [
+     "Что"
+    ],
+    "fwtest.input": [
+     "Вход / корпус данных"
+    ],
+    "fwtest.tolerance": [
+     "Допуск"
+    ],
+    "fwtest.where": [
+     "Где (хост / HIL / изделие)"
+    ]
+   },
+   "cand.main": {
+    "cand.name": [
+     "Кандидат"
+    ],
+    "cand.verdict": [
+     "Вердикт",
+     "вердикт*",
+     "verdict*"
+    ],
+    "cand.basis": [
+     "Основание / место",
+     "основани*",
+     "место*",
+     "basis*"
+    ],
+    "cand.decided": [
+     "Решил (владелец, дата)",
+     "решил*"
+    ]
+   },
+   "reg.main": {
+    "reg.type": [
+     "Тип"
+    ],
+    "reg.claim": [
+     "Утверждение / возможный отказ"
+    ],
+    "reg.consequence": [
+     "Последствие"
+    ],
+    "reg.check": [
+     "Чем проверить или мера"
+    ],
+    "reg.gate": [
+     "К какому gate",
+     "к какому gate*"
+    ],
+    "reg.kill": [
+     "Критерий провала",
+     "критерий провала*"
+    ],
+    "reg.status": [
+     "Статус",
+     "статус*"
+    ]
+   },
+   "arch.budgets": {
+    "budget.resource": [
+     "Ресурс"
+    ],
+    "budget.measured": [
+     "Измерено как / на чём"
+    ],
+    "budget.limit": [
+     "Предел"
+    ],
+    "budget.margin": [
+     "Запас"
+    ]
+   },
+   "arch.ownership": {
+    "own.function": [
+     "Функция"
+    ],
+    "own.kind": [
+     "Общая / L / R / независимая"
+    ],
+    "own.reason": [
+     "Причина"
+    ],
+    "own.decided": [
+     "Решил (владелец, дата)"
+    ]
+   },
+   "asbuilt.fw": {
+    "fw.component": [
+     "Компонент"
+    ],
+    "fw.source": [
+     "Ревизия исходников"
+    ],
+    "fw.hash": [
+     "SHA-256 бинарника/битстрима"
+    ],
+    "fw.hw": [
+     "Ревизия железа"
+    ]
+   },
+   "asbuilt.deviations": {
+    "dev.what": [
+     "Что (перемычка, замена, доработка)"
+    ],
+    "dev.reason": [
+     "Причина"
+    ],
+    "dev.photo": [
+     "Фото"
+    ],
+    "dev.date": [
+     "Дата"
+    ]
+   },
+   "asbuilt.results": {
+    "res.test": [
+     "Test ID / шаг bring-up"
+    ],
+    "res.rev": [
+     "Ревизия процедуры"
+    ],
+    "res.setup": [
+     "Прибор и настройки"
+    ],
+    "res.result": [
+     "Результат"
+    ],
+    "res.evidence": [
+     "Доказательство"
+    ],
+    "res.date": [
+     "Дата"
+    ]
+   },
+   "dec.index": {
+    "dec.text": [
+     "Решение",
+     "решение*"
+    ],
+    "dec.date": [
+     "Дата"
+    ],
+    "dec.status": [
+     "Статус"
+    ],
+    "dec.details": [
+     "Детали"
+    ]
+   },
+   "dec.amend": {
+    "amend.id": [
+     "Поправка"
+    ],
+    "amend.target": [
+     "К решению",
+     "к решению*"
+    ],
+    "amend.was": [
+     "Было"
+    ],
+    "amend.now": [
+     "Стало"
+    ],
+    "amend.by": [
+     "Решил"
+    ],
+    "amend.date": [
+     "Дата"
+    ]
+   },
+   "eval.log": {
+    "ev.date": [
+     "Дата"
+    ],
+    "ev.build": [
+     "Сборка (версия, конфигурация)",
+     "сборка*"
+    ],
+    "ev.what": [
+     "Что оценивали и как (сценарий, A/B, длительность)"
+    ],
+    "ev.verdict": [
+     "Вердикт владельца (дословно)",
+     "вердикт*"
+    ],
+    "ev.outcome": [
+     "Вывод и действие (HYP, REQ, решение)"
+    ]
+   },
+   "feat.main": {
+    "feat.name": [
+     "Фича"
+    ],
+    "feat.effect": [
+     "Наблюдаемый эффект"
+    ],
+    "feat.failure": [
+     "Failure mode и выход"
+    ],
+    "feat.check": [
+     "Проверка (REQ / EV / Test ID)"
+    ],
+    "feat.status": [
+     "Статус"
+    ]
+   },
+   "vision.frames": {
+    "frame.text": [
+     "Рамка"
+    ],
+    "frame.basis": [
+     "Основание (решение, D-ID)"
+    ],
+    "frame.status": [
+     "Статус"
+    ]
+   },
+   "review.findings": {
+    "find.action": [
+     "Действие"
+    ],
+    "find.fact": [
+     "Факт и последствие"
+    ],
+    "find.evidence": [
+     "Доказательство"
+    ],
+    "find.fix": [
+     "Исправление и что перепроверить"
+    ],
+    "find.closed": [
+     "Закрыто (кем, чем)"
+    ]
+   },
+   "review.postmortem": {
+    "pm.defect": [
+     "Дефект"
+    ],
+    "pm.why": [
+     "Почему возник"
+    ],
+    "pm.check": [
+     "Какая проверка должна была поймать"
+    ],
+    "pm.fix": [
+     "Правка шаблона/чек-листа"
+    ]
+   },
+   "cross.map": {
+    "cw.map": [
+     "Карта",
+     "карта*"
+    ],
+    "cw.project": [
+     "В проекте (фаза / gate / файл)",
+     "в проекте*"
+    ],
+    "cw.since": [
+     "Применяется с"
+    ],
+    "cw.note": [
+     "Примечание"
+    ]
+   }
+  },
+  "sections": {
+   "vision.counts": [
+    "интерфейсы числом*"
+   ]
+  },
+  "keys": {
+   "vision.counts": {
+    "in": [
+     "Входы"
+    ],
+    "out": [
+     "Выходы"
+    ],
+    "send-return": [
+     "Send/return"
+    ],
+    "power": [
+     "Питание"
+    ],
+    "service": [
+     "Сервисные"
+    ],
+    "controls": [
+     "Органы"
+    ],
+    "indicators": [
+     "Индикация"
+    ]
+   }
+  },
+  "values": {
+   "direction": {
+    "in": [
+     "вход*"
+    ],
+    "out": [
+     "выход*"
+    ],
+    "power": [
+     "пит*"
+    ]
+   },
+   "priority": {
+    "critical": [
+     "крит*"
+    ],
+    "important": [
+     "важн*"
+    ],
+    "desirable": [
+     "желат*"
+    ]
+   },
+   "hyp-closed": {
+    "closed": [
+     "провер*",
+     "опроверг*"
+    ]
+   },
+   "adr-status": {
+    "proposed": [
+     "предложено"
+    ],
+    "accepted": [
+     "принято",
+     "принята",
+     "принят"
+    ],
+    "superseded": [
+     "заменено*",
+     "заменён*",
+     "заменена*"
+    ],
+    "rejected": [
+     "отклонено"
+    ],
+    "withdrawn": [
+     "отменено",
+     "отменён",
+     "отменена"
+    ]
+   },
+   "adr-field": {
+    "status": [
+     "статус"
+    ],
+    "superseded-by": [
+     "заменено на"
+    ]
+   },
+   "placeholder": {
+    "placeholder": [
+     "н/п"
+    ]
+   },
+   "undefined": {
+    "undefined": [
+     "не определено*"
+    ]
+   },
+   "yes-no": {
+    "yes": [
+     "да"
+    ],
+    "no": [
+     "нет",
+     "не проходит"
+    ]
+   }
+  },
+  "crosswalk": {
+   "assembly": [
+    "монтажн"
+   ]
+  }
+ }
+}

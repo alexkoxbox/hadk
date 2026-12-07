@@ -1,0 +1,1174 @@
+{
+ "schema": 1,
+ "version": "3.1.0",
+ "rules": [
+  {
+   "id": "docs",
+   "kind": "group",
+   "title": "Project documents"
+  },
+  {
+   "id": "docs.crosswalk",
+   "kind": "check",
+   "title": "The project crosswalk exists",
+   "default": "on",
+   "modes": [
+    "on",
+    "relax",
+    "off"
+   ],
+   "critical": false,
+   "layer": 1,
+   "enforced_by": [
+    "check-docs"
+   ],
+   "since": "2.0",
+   "relax": "hint: the result is shown but does not block"
+  },
+  {
+   "id": "docs.presence",
+   "kind": "check",
+   "title": "Artifacts required by the gate exist",
+   "default": "on",
+   "modes": [
+    "on",
+    "relax",
+    "off"
+   ],
+   "critical": false,
+   "layer": 1,
+   "enforced_by": [
+    "check-docs"
+   ],
+   "since": "2.0",
+   "relax": "hint: the result is shown but does not block"
+  },
+  {
+   "id": "docs.tables",
+   "kind": "check",
+   "title": "Markdown tables are not broken",
+   "default": "on",
+   "modes": [
+    "on",
+    "relax",
+    "off"
+   ],
+   "critical": false,
+   "layer": 1,
+   "enforced_by": [
+    "check-docs"
+   ],
+   "since": "2.0",
+   "relax": "hint: the result is shown but does not block"
+  },
+  {
+   "id": "docs.na-reason",
+   "kind": "check",
+   "title": "'N/A' only with a reason",
+   "default": "on",
+   "modes": [
+    "on",
+    "relax",
+    "off"
+   ],
+   "critical": false,
+   "layer": 1,
+   "enforced_by": [
+    "check-docs"
+   ],
+   "since": "2.0",
+   "relax": "hint: the result is shown but does not block"
+  },
+  {
+   "id": "docs.anchors",
+   "kind": "check",
+   "title": "HADK anchors are well-formed, known and placed right before their table",
+   "default": "on",
+   "modes": [
+    "on",
+    "relax",
+    "off"
+   ],
+   "critical": false,
+   "layer": 1,
+   "enforced_by": [
+    "check-docs"
+   ],
+   "since": "3.0",
+   "relax": "hint: the result is shown but does not block"
+  },
+  {
+   "id": "icd",
+   "kind": "group",
+   "title": "Interfaces (ICD)"
+  },
+  {
+   "id": "icd.vision",
+   "kind": "check",
+   "title": "Counts in vision 'Interfaces by number' match the ICD",
+   "default": "on",
+   "modes": [
+    "on",
+    "relax",
+    "off"
+   ],
+   "critical": false,
+   "layer": 1,
+   "enforced_by": [
+    "check-docs"
+   ],
+   "since": "2.0",
+   "relax": "hint: the result is shown but does not block"
+  },
+  {
+   "id": "icd.port",
+   "kind": "check",
+   "title": "Ports (PORT) described, core columns filled",
+   "default": "on",
+   "modes": [
+    "on",
+    "relax",
+    "off"
+   ],
+   "critical": false,
+   "layer": 1,
+   "enforced_by": [
+    "check-docs"
+   ],
+   "since": "2.0",
+   "relax": "hint: the result is shown but does not block"
+  },
+  {
+   "id": "icd.ctrl",
+   "kind": "check",
+   "title": "Controls (CTRL) described, core columns filled",
+   "default": "on",
+   "modes": [
+    "on",
+    "relax",
+    "off"
+   ],
+   "critical": false,
+   "layer": 1,
+   "enforced_by": [
+    "check-docs"
+   ],
+   "since": "2.0",
+   "relax": "hint: the result is shown but does not block"
+  },
+  {
+   "id": "icd.ind",
+   "kind": "check",
+   "title": "Indicators (IND) described, core columns filled",
+   "default": "on",
+   "modes": [
+    "on",
+    "relax",
+    "off"
+   ],
+   "critical": false,
+   "layer": 1,
+   "enforced_by": [
+    "check-docs"
+   ],
+   "since": "2.0",
+   "relax": "hint: the result is shown but does not block"
+  },
+  {
+   "id": "icd.svc",
+   "kind": "check",
+   "title": "Service interfaces (SVC) described, core columns filled",
+   "default": "on",
+   "modes": [
+    "on",
+    "relax",
+    "off"
+   ],
+   "critical": false,
+   "layer": 1,
+   "enforced_by": [
+    "check-docs"
+   ],
+   "since": "2.0",
+   "relax": "hint: the result is shown but does not block"
+  },
+  {
+   "id": "icd.if",
+   "kind": "check",
+   "title": "Board-to-board interfaces (IF) described, core columns filled",
+   "default": "on",
+   "modes": [
+    "on",
+    "relax",
+    "off"
+   ],
+   "critical": false,
+   "layer": 1,
+   "enforced_by": [
+    "check-docs"
+   ],
+   "since": "2.0",
+   "relax": "hint: the result is shown but does not block",
+   "applies_to": {
+    "any": [
+     "pcb"
+    ]
+   }
+  },
+  {
+   "id": "icd.unique-id",
+   "kind": "check",
+   "title": "ICD IDs are unique",
+   "default": "on",
+   "modes": [
+    "on",
+    "relax",
+    "off"
+   ],
+   "critical": false,
+   "layer": 1,
+   "enforced_by": [
+    "check-docs"
+   ],
+   "since": "2.0",
+   "relax": "hint: the result is shown but does not block"
+  },
+  {
+   "id": "icd.sendreturn",
+   "kind": "check",
+   "title": "Send and return are paired",
+   "default": "on",
+   "modes": [
+    "on",
+    "relax",
+    "off"
+   ],
+   "critical": false,
+   "layer": 1,
+   "enforced_by": [
+    "check-docs"
+   ],
+   "since": "2.0",
+   "relax": "hint: the result is shown but does not block"
+  },
+  {
+   "id": "req",
+   "kind": "group",
+   "title": "Requirements and trace"
+  },
+  {
+   "id": "req.table",
+   "kind": "check",
+   "title": "Requirements table: core columns, format and unique IDs",
+   "default": "on",
+   "modes": [
+    "on",
+    "relax",
+    "off"
+   ],
+   "critical": false,
+   "layer": 1,
+   "enforced_by": [
+    "check-docs"
+   ],
+   "since": "2.0",
+   "relax": "hint: the result is shown but does not block"
+  },
+  {
+   "id": "req.fields",
+   "kind": "check",
+   "title": "Requirement fields filled",
+   "default": "on",
+   "modes": [
+    "on",
+    "relax",
+    "off"
+   ],
+   "critical": false,
+   "layer": 1,
+   "enforced_by": [
+    "check-docs"
+   ],
+   "since": "2.0",
+   "relax": "hint: the result is shown but does not block"
+  },
+  {
+   "id": "req.method",
+   "kind": "check",
+   "title": "Verification method from I/A/D/T",
+   "default": "on",
+   "modes": [
+    "on",
+    "relax",
+    "off"
+   ],
+   "critical": false,
+   "layer": 1,
+   "enforced_by": [
+    "check-docs"
+   ],
+   "since": "2.0",
+   "relax": "hint: the result is shown but does not block"
+  },
+  {
+   "id": "req.trace",
+   "kind": "check",
+   "title": "Trace of critical requirements",
+   "default": "on",
+   "modes": [
+    "on",
+    "relax",
+    "off"
+   ],
+   "critical": false,
+   "layer": 1,
+   "enforced_by": [
+    "check-docs"
+   ],
+   "since": "2.0",
+   "relax": "hint: the result is shown but does not block"
+  },
+  {
+   "id": "req.refs",
+   "kind": "check",
+   "title": "No dangling REQ / TEST / Design ID references",
+   "default": "on",
+   "modes": [
+    "on",
+    "relax",
+    "off"
+   ],
+   "critical": false,
+   "layer": 1,
+   "enforced_by": [
+    "check-docs"
+   ],
+   "since": "2.0",
+   "relax": "hint: the result is shown but does not block"
+  },
+  {
+   "id": "req.test-ids",
+   "kind": "check",
+   "title": "Test IDs are unique",
+   "default": "on",
+   "modes": [
+    "on",
+    "relax",
+    "off"
+   ],
+   "critical": false,
+   "layer": 1,
+   "enforced_by": [
+    "check-docs"
+   ],
+   "since": "2.0",
+   "relax": "hint: the result is shown but does not block"
+  },
+  {
+   "id": "candidates",
+   "kind": "group",
+   "title": "Candidates (board provisions)"
+  },
+  {
+   "id": "candidates.verdict",
+   "kind": "check",
+   "title": "Each candidate has a verdict, a basis and a decision",
+   "default": "on",
+   "modes": [
+    "on",
+    "relax",
+    "off"
+   ],
+   "critical": false,
+   "layer": 1,
+   "enforced_by": [
+    "check-docs"
+   ],
+   "since": "2.0",
+   "relax": "hint: the result is shown but does not block",
+   "applies_to": {
+    "any": [
+     "pcb"
+    ]
+   }
+  },
+  {
+   "id": "assembly",
+   "kind": "group",
+   "title": "Assembly (invariant 3)"
+  },
+  {
+   "id": "assembly.register",
+   "kind": "check",
+   "title": "BOM / assembly only from the assembly configuration register",
+   "default": "on",
+   "modes": [
+    "on",
+    "relax",
+    "off"
+   ],
+   "critical": true,
+   "layer": 1,
+   "enforced_by": [
+    "check-docs"
+   ],
+   "since": "2.0",
+   "relax": "hint: the result is shown but does not block",
+   "applies_to": {
+    "any": [
+     "pcb"
+    ]
+   }
+  },
+  {
+   "id": "assembly.pairs",
+   "kind": "check",
+   "title": "Pairs from the register are entered in pairs-map",
+   "default": "on",
+   "modes": [
+    "on",
+    "relax",
+    "off"
+   ],
+   "critical": true,
+   "layer": 1,
+   "enforced_by": [
+    "check-docs"
+   ],
+   "since": "2.0",
+   "relax": "hint: the result is shown but does not block",
+   "applies_to": {
+    "any": [
+     "pcb"
+    ]
+   }
+  },
+  {
+   "id": "adr",
+   "kind": "group",
+   "title": "Decisions"
+  },
+  {
+   "id": "adr.frozen",
+   "kind": "check",
+   "title": "An accepted ADR does not change",
+   "default": "on",
+   "modes": [
+    "on",
+    "relax",
+    "off"
+   ],
+   "critical": true,
+   "layer": 1,
+   "enforced_by": [
+    "check-docs",
+    "hook.adr-guard"
+   ],
+   "since": "2.0",
+   "relax": "hint: the result is shown but does not block"
+  },
+  {
+   "id": "decisions",
+   "kind": "group",
+   "title": "Decision index"
+  },
+  {
+   "id": "decisions.index",
+   "kind": "check",
+   "title": "Accepted ADRs are in the decision index; amendments go through the index",
+   "default": "on",
+   "modes": [
+    "on",
+    "relax",
+    "off"
+   ],
+   "critical": false,
+   "layer": 1,
+   "enforced_by": [
+    "check-docs"
+   ],
+   "since": "2.1",
+   "relax": "hint: the result is shown but does not block"
+  },
+  {
+   "id": "decisions.unique-id",
+   "kind": "check",
+   "title": "Decision IDs (D-NNN) are unique",
+   "default": "on",
+   "modes": [
+    "on",
+    "relax",
+    "off"
+   ],
+   "critical": false,
+   "layer": 1,
+   "enforced_by": [
+    "check-docs"
+   ],
+   "since": "2.1",
+   "relax": "hint: the result is shown but does not block"
+  },
+  {
+   "id": "baseline",
+   "kind": "group",
+   "title": "Output baselines"
+  },
+  {
+   "id": "baseline.manifest",
+   "kind": "check",
+   "title": "Outputs of gates B/E are fixed by a manifest with hashes",
+   "default": "on",
+   "modes": [
+    "on",
+    "relax",
+    "off"
+   ],
+   "critical": true,
+   "layer": 1,
+   "enforced_by": [
+    "check-docs",
+    "manifest"
+   ],
+   "since": "2.0",
+   "relax": "hint: the result is shown but does not block"
+  },
+  {
+   "id": "baseline.target",
+   "kind": "check",
+   "title": "Gate B names a target (pcb/panel/case)",
+   "default": "on",
+   "modes": [
+    "on"
+   ],
+   "critical": false,
+   "layer": 1,
+   "enforced_by": [
+    "check-docs"
+   ],
+   "since": "2.0",
+   "deprecated_since": "2.1",
+   "replaced_by": "baseline.target-2"
+  },
+  {
+   "id": "baseline.target-2",
+   "kind": "check",
+   "title": "Gates A and B name a target from the (gate, target) table",
+   "default": "on",
+   "modes": [
+    "on"
+   ],
+   "critical": false,
+   "layer": 1,
+   "enforced_by": [
+    "check-docs"
+   ],
+   "since": "2.1"
+  },
+  {
+   "id": "audit",
+   "kind": "group",
+   "title": "EDA snapshot audits"
+  },
+  {
+   "id": "audit.consistency",
+   "kind": "check",
+   "title": "Schematic ↔ board match",
+   "default": "on",
+   "modes": [
+    "on",
+    "relax",
+    "off"
+   ],
+   "critical": true,
+   "layer": 1,
+   "enforced_by": [
+    "audit"
+   ],
+   "since": "2.0",
+   "relax": "hint: the result is shown but does not block",
+   "applies_to": {
+    "any": [
+     "pcb"
+    ]
+   }
+  },
+  {
+   "id": "audit.footprints",
+   "kind": "check",
+   "title": "Footprint matches the real part (invariant 2)",
+   "default": "on",
+   "modes": [
+    "on",
+    "relax",
+    "off"
+   ],
+   "critical": true,
+   "layer": 1,
+   "enforced_by": [
+    "audit"
+   ],
+   "since": "2.0",
+   "relax": "hint: the result is shown but does not block",
+   "applies_to": {
+    "any": [
+     "pcb"
+    ]
+   }
+  },
+  {
+   "id": "audit.polarity",
+   "kind": "check",
+   "title": "Polarity by pad nets (invariant 4)",
+   "default": "on",
+   "modes": [
+    "on",
+    "relax",
+    "off"
+   ],
+   "critical": true,
+   "layer": 1,
+   "enforced_by": [
+    "audit"
+   ],
+   "since": "2.0",
+   "relax": "hint: the result is shown but does not block",
+   "applies_to": {
+    "any": [
+     "pcb"
+    ]
+   }
+  },
+  {
+   "id": "audit.testpoints",
+   "kind": "check",
+   "title": "Test points are accessible",
+   "default": "on",
+   "modes": [
+    "on",
+    "relax",
+    "off"
+   ],
+   "critical": false,
+   "layer": 1,
+   "enforced_by": [
+    "audit"
+   ],
+   "since": "2.0",
+   "relax": "hint: the result is shown but does not block",
+   "applies_to": {
+    "any": [
+     "pcb"
+    ]
+   }
+  },
+  {
+   "id": "audit.connectors",
+   "kind": "check",
+   "title": "Connectors come from the allowlist",
+   "default": "on",
+   "modes": [
+    "on",
+    "relax",
+    "off"
+   ],
+   "critical": false,
+   "layer": 1,
+   "enforced_by": [
+    "audit"
+   ],
+   "since": "2.0",
+   "relax": "hint: the result is shown but does not block",
+   "applies_to": {
+    "any": [
+     "pcb"
+    ]
+   }
+  },
+  {
+   "id": "audit.pairs",
+   "kind": "check",
+   "title": "Paired sides are symmetric (invariant 1)",
+   "default": "on",
+   "modes": [
+    "on",
+    "relax",
+    "off"
+   ],
+   "critical": true,
+   "layer": 1,
+   "enforced_by": [
+    "audit"
+   ],
+   "since": "2.0",
+   "relax": "hint: the result is shown but does not block",
+   "applies_to": {
+    "any": [
+     "pcb"
+    ]
+   }
+  },
+  {
+   "id": "fw",
+   "kind": "group",
+   "title": "Firmware and computation"
+  },
+  {
+   "id": "fw.pinmap",
+   "kind": "check",
+   "title": "Pinmap (docs/pinmap.csv) matches the board nets",
+   "default": "on",
+   "modes": [
+    "on",
+    "relax",
+    "off"
+   ],
+   "critical": true,
+   "layer": 1,
+   "enforced_by": [
+    "check-docs"
+   ],
+   "since": "2.1",
+   "relax": "hint: the result is shown but does not block",
+   "applies_to": {
+    "any": [
+     "mcu",
+     "fpga"
+    ]
+   }
+  },
+  {
+   "id": "fw.release-trace",
+   "kind": "check",
+   "title": "As-built FW baseline: source revision, binary/bitstream hash, toolchain, hardware revision",
+   "default": "on",
+   "modes": [
+    "on",
+    "relax",
+    "off"
+   ],
+   "critical": false,
+   "layer": 1,
+   "enforced_by": [
+    "check-docs"
+   ],
+   "since": "2.1",
+   "relax": "hint: the result is shown but does not block",
+   "applies_to": {
+    "any": [
+     "mcu",
+     "fpga",
+     "algorithm"
+    ]
+   }
+  },
+  {
+   "id": "gate",
+   "kind": "group",
+   "title": "Gates"
+  },
+  {
+   "id": "gate.a",
+   "kind": "procedure",
+   "title": "Gate A/schematic — before schematic capture",
+   "default": "on",
+   "modes": [
+    "on",
+    "relax",
+    "off"
+   ],
+   "critical": false,
+   "layer": 1,
+   "enforced_by": [
+    "skill.gate"
+   ],
+   "since": "2.0",
+   "relax": "short: validators without the double review",
+   "applies_to": {
+    "any": [
+     "pcb"
+    ]
+   }
+  },
+  {
+   "id": "gate.a-platform",
+   "kind": "procedure",
+   "title": "Gate A/platform — before committing to the platform (MCU/DSP/FPGA/SoC, toolchain, licenses)",
+   "default": "on",
+   "modes": [
+    "on",
+    "relax"
+   ],
+   "critical": true,
+   "layer": 1,
+   "enforced_by": [
+    "skill.gate",
+    "check-docs"
+   ],
+   "since": "2.1",
+   "relax": "short: budgets measured, one review",
+   "applies_to": {
+    "any": [
+     "mcu",
+     "fpga",
+     "algorithm",
+     "connectivity"
+    ]
+   }
+  },
+  {
+   "id": "gate.value",
+   "kind": "procedure",
+   "title": "Value gate before hardware: value confirmed by a prototype and the evaluation log",
+   "default": "off",
+   "modes": [
+    "on",
+    "relax",
+    "off"
+   ],
+   "critical": false,
+   "layer": 1,
+   "enforced_by": [
+    "skill.gate",
+    "check-docs"
+   ],
+   "since": "2.1",
+   "relax": "short: one evaluation record by the owner"
+  },
+  {
+   "id": "gate.b",
+   "kind": "procedure",
+   "title": "Gate B — before ordering and release (PCB / panel / enclosure / one-time chip operations / firmware)",
+   "default": "on",
+   "modes": [
+    "on",
+    "relax"
+   ],
+   "critical": true,
+   "layer": 1,
+   "enforced_by": [
+    "skill.gate"
+   ],
+   "since": "2.0",
+   "relax": "short: validators + one review"
+  },
+  {
+   "id": "gate.c",
+   "kind": "procedure",
+   "title": "Gate C — before first power-on",
+   "default": "on",
+   "modes": [
+    "on",
+    "relax"
+   ],
+   "critical": true,
+   "layer": 1,
+   "enforced_by": [
+    "skill.gate"
+   ],
+   "since": "2.0",
+   "relax": "short: bring-up plan and power protection only",
+   "applies_to": {
+    "any": [
+     "pcb"
+    ]
+   }
+  },
+  {
+   "id": "gate.d",
+   "kind": "procedure",
+   "title": "Gate D — prototype done",
+   "default": "on",
+   "modes": [
+    "on",
+    "relax",
+    "off"
+   ],
+   "critical": false,
+   "layer": 1,
+   "enforced_by": [
+    "skill.gate"
+   ],
+   "since": "2.0",
+   "relax": "short: as-built and important requirements"
+  },
+  {
+   "id": "gate.e",
+   "kind": "procedure",
+   "title": "Gate E — production release",
+   "default": "on",
+   "modes": [
+    "on",
+    "relax",
+    "off"
+   ],
+   "critical": false,
+   "layer": 2,
+   "enforced_by": [
+    "skill.gate"
+   ],
+   "since": "2.0",
+   "relax": "short: without the full review"
+  },
+  {
+   "id": "review",
+   "kind": "group",
+   "title": "Reviews"
+  },
+  {
+   "id": "review.double",
+   "kind": "procedure",
+   "title": "Two independent reviews at key points",
+   "default": "on",
+   "modes": [
+    "on",
+    "relax",
+    "off"
+   ],
+   "critical": false,
+   "layer": 1,
+   "enforced_by": [
+    "skill.gate",
+    "agent"
+   ],
+   "since": "2.0",
+   "relax": "one review instead of two"
+  },
+  {
+   "id": "review.mini",
+   "kind": "procedure",
+   "title": "Delta peer review of a sprint",
+   "default": "on",
+   "modes": [
+    "on",
+    "relax",
+    "off"
+   ],
+   "critical": false,
+   "layer": 1,
+   "enforced_by": [
+    "agent"
+   ],
+   "since": "2.0",
+   "relax": "only on the owner's request"
+  },
+  {
+   "id": "practice",
+   "kind": "group",
+   "title": "Practices"
+  },
+  {
+   "id": "practice.fmea",
+   "kind": "procedure",
+   "title": "FMEA",
+   "default": "on",
+   "modes": [
+    "on",
+    "relax",
+    "off"
+   ],
+   "critical": false,
+   "layer": 1,
+   "enforced_by": [
+    "agent",
+    "checklist"
+   ],
+   "since": "2.0",
+   "relax": "only what the scope parameter names",
+   "params": {
+    "scope": "str"
+   }
+  },
+  {
+   "id": "practice.postmortem",
+   "kind": "procedure",
+   "title": "Post-build review",
+   "default": "on",
+   "modes": [
+    "on",
+    "relax",
+    "off"
+   ],
+   "critical": false,
+   "layer": 1,
+   "enforced_by": [
+    "agent"
+   ],
+   "since": "2.0",
+   "relax": "short: defects → which check"
+  },
+  {
+   "id": "practice.eco",
+   "kind": "procedure",
+   "title": "ECO: 'what is affected' block for a substantial change",
+   "default": "on",
+   "modes": [
+    "on",
+    "relax",
+    "off"
+   ],
+   "critical": false,
+   "layer": 1,
+   "enforced_by": [
+    "agent",
+    "checklist"
+   ],
+   "since": "2.0",
+   "relax": "only for changes after ordering"
+  },
+  {
+   "id": "practice.market",
+   "kind": "procedure",
+   "title": "Market scan",
+   "default": "on",
+   "modes": [
+    "on",
+    "relax",
+    "off"
+   ],
+   "critical": false,
+   "layer": 1,
+   "enforced_by": [
+    "agent"
+   ],
+   "since": "2.0",
+   "relax": "list of analogues only"
+  },
+  {
+   "id": "practice.calibration",
+   "kind": "procedure",
+   "title": "Calibration: trimming elements accessible and recorded",
+   "default": "on",
+   "modes": [
+    "on",
+    "relax",
+    "off"
+   ],
+   "critical": false,
+   "layer": 1,
+   "enforced_by": [
+    "agent",
+    "checklist"
+   ],
+   "since": "2.0",
+   "relax": "record of the setting only"
+  },
+  {
+   "id": "practice.safe-state",
+   "kind": "procedure",
+   "title": "Safe state of outputs, actuators and power circuits at reset, fault and first power-on (with firmware — safe bring-up FW, watchdog)",
+   "default": "on",
+   "modes": [
+    "on",
+    "relax",
+    "off"
+   ],
+   "critical": true,
+   "layer": 1,
+   "enforced_by": [
+    "agent",
+    "checklist"
+   ],
+   "since": "2.1",
+   "relax": "record of the outputs' safe state only"
+  },
+  {
+   "id": "practice.kill-criteria",
+   "kind": "check",
+   "title": "Money-blocking hypotheses carry a kill criterion",
+   "default": "on",
+   "modes": [
+    "on",
+    "relax",
+    "off"
+   ],
+   "critical": false,
+   "layer": 1,
+   "enforced_by": [
+    "check-docs"
+   ],
+   "since": "2.1",
+   "relax": "hint: the result is shown but does not block"
+  },
+  {
+   "id": "series",
+   "kind": "group",
+   "title": "Layer 2 — production"
+  },
+  {
+   "id": "series.compliance",
+   "kind": "procedure",
+   "title": "Compliance: EMC pre-compliance, UKCA/CE, RoHS, WEEE, marking",
+   "default": "on",
+   "modes": [
+    "on",
+    "relax",
+    "off"
+   ],
+   "critical": false,
+   "layer": 2,
+   "enforced_by": [
+    "agent",
+    "checklist"
+   ],
+   "since": "2.0",
+   "relax": "abridged, by the owner's decision"
+  },
+  {
+   "id": "series.cost",
+   "kind": "procedure",
+   "title": "Design for Cost (1/10/100)",
+   "default": "on",
+   "modes": [
+    "on",
+    "relax",
+    "off"
+   ],
+   "critical": false,
+   "layer": 2,
+   "enforced_by": [
+    "agent",
+    "checklist"
+   ],
+   "since": "2.0",
+   "relax": "abridged, by the owner's decision"
+  },
+  {
+   "id": "series.production",
+   "kind": "procedure",
+   "title": "Production/quality: instructions, incoming inspection, first article",
+   "default": "on",
+   "modes": [
+    "on",
+    "relax",
+    "off"
+   ],
+   "critical": false,
+   "layer": 2,
+   "enforced_by": [
+    "agent",
+    "checklist"
+   ],
+   "since": "2.0",
+   "relax": "abridged, by the owner's decision"
+  },
+  {
+   "id": "series.packaging",
+   "kind": "procedure",
+   "title": "Packaging/Shipping",
+   "default": "on",
+   "modes": [
+    "on",
+    "relax",
+    "off"
+   ],
+   "critical": false,
+   "layer": 2,
+   "enforced_by": [
+    "agent",
+    "checklist"
+   ],
+   "since": "2.0",
+   "relax": "abridged, by the owner's decision"
+  }
+ ]
+}

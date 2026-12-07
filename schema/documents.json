@@ -1,0 +1,956 @@
+{
+ "schema": 1,
+ "tables": {
+  "icd.port": {
+   "document": "interfaces",
+   "columns": {
+    "port.id": {
+     "label": "ID",
+     "required": true
+    },
+    "port.function": {
+     "label": "Function",
+     "required": true
+    },
+    "port.direction": {
+     "label": "Direction",
+     "required": true
+    },
+    "port.level": {
+     "label": "Level / limits",
+     "required": true
+    },
+    "port.connector": {
+     "label": "Connector MPN",
+     "required": true
+    },
+    "port.net": {
+     "label": "Net",
+     "required": true
+    },
+    "port.req": {
+     "label": "REQ",
+     "required": true
+    },
+    "port.test": {
+     "label": "TEST",
+     "required": true
+    }
+   },
+   "heading": "PORT"
+  },
+  "icd.ctrl": {
+   "document": "interfaces",
+   "columns": {
+    "ctrl.id": {
+     "label": "ID",
+     "required": true
+    },
+    "ctrl.function": {
+     "label": "User function",
+     "required": true
+    },
+    "ctrl.type": {
+     "label": "Type and MPN",
+     "required": true
+    },
+    "ctrl.node": {
+     "label": "Circuit node / FW binding",
+     "required": true
+    },
+    "ctrl.req": {
+     "label": "REQ",
+     "required": true
+    },
+    "ctrl.test": {
+     "label": "TEST",
+     "required": true
+    }
+   },
+   "heading": "CTRL"
+  },
+  "icd.ind": {
+   "document": "interfaces",
+   "columns": {
+    "ind.id": {
+     "label": "ID",
+     "required": true
+    },
+    "ind.shows": {
+     "label": "Shows (rail / mode / error)",
+     "required": true
+    },
+    "ind.where": {
+     "label": "Where (panel / board)",
+     "required": true
+    },
+    "ind.net": {
+     "label": "Net",
+     "required": true
+    },
+    "ind.req": {
+     "label": "REQ",
+     "required": true
+    },
+    "ind.test": {
+     "label": "TEST",
+     "required": true
+    }
+   },
+   "heading": "IND"
+  },
+  "icd.svc": {
+   "document": "interfaces",
+   "columns": {
+    "svc.id": {
+     "label": "ID",
+     "required": true
+    },
+    "svc.purpose": {
+     "label": "Purpose (programming / test / insert / calibration)",
+     "required": true
+    },
+    "svc.connector": {
+     "label": "Connector / pads",
+     "required": true
+    },
+    "svc.access": {
+     "label": "Access in the assembled device",
+     "required": true
+    },
+    "svc.test": {
+     "label": "TEST",
+     "required": true
+    }
+   },
+   "heading": "SVC"
+  },
+  "icd.if": {
+   "document": "interfaces",
+   "columns": {
+    "if.id": {
+     "label": "ID",
+     "required": true
+    },
+    "if.route": {
+     "label": "From → to",
+     "required": true
+    },
+    "if.pinout": {
+     "label": "Pinout (signals / nets)",
+     "required": true
+    },
+    "if.connector": {
+     "label": "Connector + mate MPN",
+     "required": true
+    },
+    "if.pair-status": {
+     "label": "Pair status (candidate / verified)",
+     "required": true
+    },
+    "if.test": {
+     "label": "TEST",
+     "required": true
+    }
+   },
+   "heading": "IF"
+  },
+  "req.main": {
+   "document": "requirements",
+   "columns": {
+    "req.id": {
+     "label": "REQ-ID",
+     "required": true
+    },
+    "req.text": {
+     "label": "Requirement",
+     "required": true
+    },
+    "req.priority": {
+     "label": "Priority (critical / important / desirable)",
+     "required": true
+    },
+    "req.method": {
+     "label": "Method",
+     "required": true
+    },
+    "req.criterion": {
+     "label": "Criterion and conditions",
+     "required": true
+    },
+    "req.status": {
+     "label": "Status",
+     "required": true
+    }
+   },
+   "detect": [
+    "req.id",
+    "req.text"
+   ]
+  },
+  "req.trace": {
+   "document": "requirements",
+   "columns": {
+    "trace.req": {
+     "label": "REQ-ID",
+     "required": true
+    },
+    "trace.source": {
+     "label": "Source (scenario / decision)",
+     "required": true
+    },
+    "trace.design": {
+     "label": "Design/Interface ID",
+     "required": true
+    },
+    "trace.test": {
+     "label": "Test ID",
+     "required": true
+    },
+    "trace.evidence": {
+     "label": "Evidence (in as-built)"
+    }
+   },
+   "detect": [
+    "trace.req",
+    "trace.design"
+   ]
+  },
+  "test.tests": {
+   "document": "test-plan",
+   "columns": {
+    "test.id": {
+     "label": "Test ID",
+     "required": true
+    },
+    "test.req": {
+     "label": "REQ",
+     "required": true
+    },
+    "test.method": {
+     "label": "Method",
+     "required": true
+    },
+    "test.conditions": {
+     "label": "Conditions (signal, load, bandwidth, instrument)",
+     "required": true
+    },
+    "test.limit": {
+     "label": "Limit",
+     "required": true
+    },
+    "test.evidence": {
+     "label": "Evidence",
+     "required": true
+    }
+   },
+   "detect": [
+    "test.id",
+    "test.req",
+    "test.limit"
+   ]
+  },
+  "test.bringup": {
+   "document": "test-plan",
+   "columns": {
+    "bringup.step": {
+     "label": "Step",
+     "required": true
+    },
+    "bringup.what": {
+     "label": "What",
+     "required": true
+    },
+    "bringup.setup": {
+     "label": "Setup (PSU, current limit, what is disconnected / connected)",
+     "required": true
+    },
+    "bringup.point": {
+     "label": "Point / reference GND",
+     "required": true
+    },
+    "bringup.expect": {
+     "label": "Expectation",
+     "required": true
+    },
+    "bringup.stop": {
+     "label": "Stop condition",
+     "required": true
+    },
+    "bringup.next": {
+     "label": "Next allowed step",
+     "required": true
+    }
+   },
+   "detect": [
+    "bringup.step",
+    "bringup.stop"
+   ]
+  },
+  "test.fw": {
+   "document": "test-plan",
+   "columns": {
+    "fwtest.id": {
+     "label": "Test ID",
+     "required": true
+    },
+    "fwtest.level": {
+     "label": "Level",
+     "required": true
+    },
+    "fwtest.what": {
+     "label": "What",
+     "required": true
+    },
+    "fwtest.input": {
+     "label": "Input / data corpus",
+     "required": true
+    },
+    "fwtest.tolerance": {
+     "label": "Tolerance",
+     "required": true
+    },
+    "fwtest.where": {
+     "label": "Where (host / HIL / device)",
+     "required": true
+    }
+   },
+   "detect": [
+    "fwtest.id",
+    "fwtest.level"
+   ]
+  },
+  "cand.main": {
+   "document": "candidates",
+   "columns": {
+    "cand.id": {
+     "label": "ID",
+     "required": true
+    },
+    "cand.name": {
+     "label": "Candidate",
+     "required": true
+    },
+    "cand.verdict": {
+     "label": "Verdict",
+     "required": true
+    },
+    "cand.basis": {
+     "label": "Basis / place",
+     "required": true
+    },
+    "cand.decided": {
+     "label": "Decided (owner, date)",
+     "required": true
+    }
+   },
+   "detect": [
+    "cand.verdict"
+   ]
+  },
+  "reg.main": {
+   "document": "register",
+   "columns": {
+    "reg.id": {
+     "label": "ID",
+     "required": true
+    },
+    "reg.type": {
+     "label": "Type",
+     "required": true
+    },
+    "reg.claim": {
+     "label": "Claim / possible failure",
+     "required": true
+    },
+    "reg.consequence": {
+     "label": "Consequence",
+     "required": true
+    },
+    "reg.check": {
+     "label": "How to check or mitigation",
+     "required": true
+    },
+    "reg.gate": {
+     "label": "For gate",
+     "required": true
+    },
+    "reg.kill": {
+     "label": "Kill criterion"
+    },
+    "reg.status": {
+     "label": "Status",
+     "required": true
+    }
+   },
+   "detect": [
+    "reg.id",
+    "reg.type"
+   ]
+  },
+  "arch.budgets": {
+   "document": "architecture",
+   "columns": {
+    "budget.resource": {
+     "label": "Resource",
+     "required": true
+    },
+    "budget.measured": {
+     "label": "Measured how / on what",
+     "required": true
+    },
+    "budget.worst": {
+     "label": "Worst-case",
+     "required": true
+    },
+    "budget.limit": {
+     "label": "Limit",
+     "required": true
+    },
+    "budget.margin": {
+     "label": "Margin",
+     "required": true
+    }
+   },
+   "detect": [
+    "budget.resource",
+    "budget.measured"
+   ]
+  },
+  "arch.ownership": {
+   "document": "architecture",
+   "columns": {
+    "own.function": {
+     "label": "Function",
+     "required": true
+    },
+    "own.kind": {
+     "label": "Shared / L / R / independent",
+     "required": true
+    },
+    "own.reason": {
+     "label": "Reason",
+     "required": true
+    },
+    "own.decided": {
+     "label": "Decided (owner, date)",
+     "required": true
+    }
+   },
+   "detect": [
+    "own.function",
+    "own.kind"
+   ]
+  },
+  "asbuilt.fw": {
+   "document": "as-built",
+   "columns": {
+    "fw.component": {
+     "label": "Component",
+     "required": true
+    },
+    "fw.source": {
+     "label": "Source revision",
+     "required": true
+    },
+    "fw.hash": {
+     "label": "Binary/bitstream SHA-256",
+     "required": true
+    },
+    "fw.toolchain": {
+     "label": "Toolchain",
+     "required": true
+    },
+    "fw.hw": {
+     "label": "Hardware revision",
+     "required": true
+    },
+    "fw.lock": {
+     "label": "Fuse / lock"
+    }
+   },
+   "detect": [
+    "fw.component",
+    "fw.source"
+   ]
+  },
+  "asbuilt.deviations": {
+   "document": "as-built",
+   "columns": {
+    "dev.n": {
+     "label": "#",
+     "required": true
+    },
+    "dev.what": {
+     "label": "What (jumper, replacement, rework)",
+     "required": true
+    },
+    "dev.reason": {
+     "label": "Reason",
+     "required": true
+    },
+    "dev.eco": {
+     "label": "ECO / finding",
+     "required": true
+    },
+    "dev.photo": {
+     "label": "Photo",
+     "required": true
+    },
+    "dev.date": {
+     "label": "Date",
+     "required": true
+    }
+   },
+   "detect": [
+    "dev.what",
+    "dev.eco"
+   ]
+  },
+  "asbuilt.results": {
+   "document": "as-built",
+   "columns": {
+    "res.test": {
+     "label": "Test ID / bring-up step",
+     "required": true
+    },
+    "res.rev": {
+     "label": "Procedure revision",
+     "required": true
+    },
+    "res.setup": {
+     "label": "Instrument and settings",
+     "required": true
+    },
+    "res.result": {
+     "label": "Result",
+     "required": true
+    },
+    "res.evidence": {
+     "label": "Evidence",
+     "required": true
+    },
+    "res.date": {
+     "label": "Date",
+     "required": true
+    }
+   },
+   "detect": [
+    "res.test",
+    "res.rev"
+   ]
+  },
+  "dec.index": {
+   "document": "decisions",
+   "columns": {
+    "dec.id": {
+     "label": "ID",
+     "required": true
+    },
+    "dec.text": {
+     "label": "Decision",
+     "required": true
+    },
+    "dec.date": {
+     "label": "Date",
+     "required": true
+    },
+    "dec.status": {
+     "label": "Status",
+     "required": true
+    },
+    "dec.details": {
+     "label": "Details",
+     "required": true
+    }
+   },
+   "detect": [
+    "dec.id",
+    "dec.text"
+   ]
+  },
+  "dec.amend": {
+   "document": "decisions",
+   "columns": {
+    "amend.id": {
+     "label": "Amendment",
+     "required": true
+    },
+    "amend.target": {
+     "label": "To decision",
+     "required": true
+    },
+    "amend.was": {
+     "label": "Was",
+     "required": true
+    },
+    "amend.now": {
+     "label": "Now",
+     "required": true
+    },
+    "amend.by": {
+     "label": "Decided by",
+     "required": true
+    },
+    "amend.date": {
+     "label": "Date",
+     "required": true
+    }
+   },
+   "detect": [
+    "amend.id",
+    "amend.target"
+   ]
+  },
+  "eval.log": {
+   "document": "evaluation",
+   "columns": {
+    "ev.id": {
+     "label": "EV-ID",
+     "required": true
+    },
+    "ev.date": {
+     "label": "Date",
+     "required": true
+    },
+    "ev.build": {
+     "label": "Build (version, configuration)",
+     "required": true
+    },
+    "ev.what": {
+     "label": "What was evaluated and how (scenario, A/B, duration)",
+     "required": true
+    },
+    "ev.verdict": {
+     "label": "Owner's verdict (verbatim)",
+     "required": true
+    },
+    "ev.outcome": {
+     "label": "Conclusion and action (HYP, REQ, decision)",
+     "required": true
+    }
+   },
+   "detect": [
+    "ev.id",
+    "ev.verdict"
+   ]
+  },
+  "feat.main": {
+   "document": "features",
+   "columns": {
+    "feat.id": {
+     "label": "ID",
+     "required": true
+    },
+    "feat.name": {
+     "label": "Feature",
+     "required": true
+    },
+    "feat.effect": {
+     "label": "Observable effect",
+     "required": true
+    },
+    "feat.failure": {
+     "label": "Failure mode and way out",
+     "required": true
+    },
+    "feat.check": {
+     "label": "Verification (REQ / EV / Test ID)",
+     "required": true
+    },
+    "feat.status": {
+     "label": "Status",
+     "required": true
+    }
+   },
+   "detect": [
+    "feat.id",
+    "feat.effect"
+   ]
+  },
+  "vision.deviations": {
+   "document": "vision",
+   "columns": {
+    "rdev.id": {
+     "label": "ID",
+     "required": true
+    },
+    "rdev.reference": {
+     "label": "In the reference",
+     "required": true
+    },
+    "rdev.ours": {
+     "label": "In this device",
+     "required": true
+    },
+    "rdev.basis": {
+     "label": "Basis (D-ID)",
+     "required": true
+    }
+   },
+   "detect": [
+    "rdev.id",
+    "rdev.reference"
+   ]
+  },
+  "vision.frames": {
+   "document": "vision",
+   "columns": {
+    "frame.id": {
+     "label": "ID",
+     "required": true
+    },
+    "frame.text": {
+     "label": "Frame",
+     "required": true
+    },
+    "frame.basis": {
+     "label": "Basis (decision, D-ID)",
+     "required": true
+    },
+    "frame.status": {
+     "label": "Status",
+     "required": true
+    }
+   },
+   "detect": [
+    "frame.id",
+    "frame.text"
+   ]
+  },
+  "review.findings": {
+   "document": "review",
+   "columns": {
+    "find.id": {
+     "label": "ID",
+     "required": true
+    },
+    "find.severity": {
+     "label": "Severity",
+     "required": true
+    },
+    "find.action": {
+     "label": "Action",
+     "required": true
+    },
+    "find.step": {
+     "label": "Blocks step"
+    },
+    "find.fact": {
+     "label": "Fact and consequence",
+     "required": true
+    },
+    "find.evidence": {
+     "label": "Evidence",
+     "required": true
+    },
+    "find.fix": {
+     "label": "Fix and what to re-check",
+     "required": true
+    },
+    "find.closed": {
+     "label": "Closed (by whom, with what)",
+     "required": true
+    }
+   },
+   "detect": [
+    "find.id",
+    "find.severity"
+   ]
+  },
+  "review.postmortem": {
+   "document": "review",
+   "columns": {
+    "pm.defect": {
+     "label": "Defect",
+     "required": true
+    },
+    "pm.why": {
+     "label": "Why it happened",
+     "required": true
+    },
+    "pm.check": {
+     "label": "Which check should have caught it",
+     "required": true
+    },
+    "pm.fix": {
+     "label": "Change to template / checklist",
+     "required": true
+    }
+   },
+   "detect": [
+    "pm.defect",
+    "pm.check"
+   ]
+  },
+  "cross.map": {
+   "document": "crosswalk",
+   "columns": {
+    "cw.map": {
+     "label": "Map",
+     "required": true
+    },
+    "cw.project": {
+     "label": "In the project (phase / gate / file)",
+     "required": true
+    },
+    "cw.since": {
+     "label": "Applies from",
+     "required": true
+    },
+    "cw.note": {
+     "label": "Note",
+     "required": true
+    }
+   },
+   "detect": [
+    "cw.map",
+    "cw.project"
+   ]
+  }
+ },
+ "lists": {
+  "vision.counts": {
+   "document": "vision",
+   "heading": "Interfaces by number*",
+   "keys": {
+    "in": "Inputs",
+    "out": "Outputs",
+    "send-return": "Send/return",
+    "power": "Power",
+    "service": "Service",
+    "controls": "Controls",
+    "indicators": "Indicators"
+   }
+  }
+ },
+ "values": {
+  "direction": {
+   "send": [
+    "send",
+    "send*"
+   ],
+   "return": [
+    "return",
+    "return*"
+   ],
+   "in": [
+    "in",
+    "input"
+   ],
+   "out": [
+    "out",
+    "output"
+   ],
+   "power": [
+    "power",
+    "power*"
+   ]
+  },
+  "priority": {
+   "critical": [
+    "critical",
+    "crit.",
+    "critical*"
+   ],
+   "important": [
+    "important",
+    "important*"
+   ],
+   "desirable": [
+    "desirable",
+    "desirable*"
+   ]
+  },
+  "verdict": {
+   "include": [
+    "include"
+   ],
+   "footprint-only": [
+    "footprint-only"
+   ],
+   "reject": [
+    "reject"
+   ]
+  },
+  "hyp-closed": {
+   "closed": [
+    "verified*",
+    "refuted*"
+   ]
+  },
+  "adr-status": {
+   "proposed": [
+    "proposed"
+   ],
+   "accepted": [
+    "accepted"
+   ],
+   "superseded": [
+    "superseded*"
+   ],
+   "rejected": [
+    "rejected"
+   ],
+   "withdrawn": [
+    "withdrawn"
+   ]
+  },
+  "adr-field": {
+   "status": [
+    "status"
+   ],
+   "superseded-by": [
+    "superseded by"
+   ]
+  },
+  "placeholder": {},
+  "undefined": {
+   "undefined": [
+    "undefined*"
+   ]
+  }
+ },
+ "crosswalk": {
+  "vision": [
+   "vision.md"
+  ],
+  "requirements": [
+   "requirements.md"
+  ],
+  "interfaces": [
+   "interfaces.md"
+  ],
+  "architecture": [
+   "architecture.md"
+  ],
+  "register": [
+   "register.md"
+  ],
+  "candidates": [
+   "candidates.md"
+  ],
+  "test-plan": [
+   "test-plan.md"
+  ],
+  "assembly": [
+   "assembly configuration register",
+   "assembly-register"
+  ],
+  "audit": [
+   "audit/"
+  ],
+  "as-built": [
+   "as-built"
+  ],
+  "pinmap": [
+   "pinmap"
+  ],
+  "decisions": [
+   "decisions.md"
+  ],
+  "evaluation": [
+   "evaluation-log"
+  ]
+ }
+}

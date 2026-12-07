@@ -1,0 +1,21 @@
+name: tests
+on: [push, pull_request]
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-latest]  # pinned: setup-python has no 3.9 build for Ubuntu 26.04
+        python: ["3.9", "3.10", "3.12"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: tools/tests/run.sh
+      - run: python3 -I tools/gen-templates.py --check
+      - name: release hygiene
+        run: |
+          if git ls-files | grep -E '__pycache__|\.pyc$|\.DS_Store$'; then exit 1; fi
+          if git grep -nE '/Users/|/home/[a-z]' -- . ':!tools/tests/*' ':!.github/*'; then exit 1; fi

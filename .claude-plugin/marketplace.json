@@ -1,0 +1,17 @@
+{
+  "name": "hadk",
+  "owner": {
+    "name": "alexkoxbox"
+  },
+  "metadata": {
+    "description": "HADK — Hardware Agentic Discipline Kit: engineering discipline for developing hardware products with AI agents"
+  },
+  "plugins": [
+    {
+      "name": "hw",
+      "source": "./",
+      "description": "HADK — Hardware Agentic Discipline Kit",
+      "version": "3.1.0"
+    }
+  ]
+}
