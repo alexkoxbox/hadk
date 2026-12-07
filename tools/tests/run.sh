@@ -243,6 +243,14 @@ mkdir -p "$g21/docs/my" && mv "$g21/docs/decisions.md" "$g21/docs/my/idx.md" && 
 cf="$tmp/cf"; cp -R tests/fixture-en "$cf" && printf 'x\n' > "$cf/docs/capture.md" && sed 's#^| Phase 5 sprints, `audit/` | |#| Phase 5 sprints, `audit/` | `capture.md` |#' ../templates/crosswalk.md > "$cf/.hadk/crosswalk.md"
 python3 -I check-docs.py "$cf" --freeze-adr > "$tmp/cf.txt" 2>&1; rc=$?
 expect "crosswalk: audit/ mapped to a file — FAIL with a message, no crash, hashes go to the default folder" "[ $rc -eq 1 ] && grep -q 'maps this folder to a file docs/capture.md' \"$tmp/cf.txt\" && ! grep -q Traceback \"$tmp/cf.txt\" && [ -f \"$cf/docs/audit/adr-hashes.json\" ]"
+co="$tmp/co/p"; mkdir -p "$tmp/co/out" && cp -R tests/fixture-en "$co" && cp "$co/docs/requirements.md" "$tmp/co/out/req.md" && ln -s ../../out "$co/docs/link"
+sed -i.bak 's/<!-- hadk:[^>]*-->//g' "$tmp/co/out/req.md"; cp "$tmp/co/out/req.md" "$tmp/co/req.orig"
+for m in '../../out' 'docs/../../out' 'link'; do
+  { sed -n '1,/^|---/p' ../templates/crosswalk.md; printf '| `audit/` | `%s/` | | |\n| `requirements.md` | `%s/req.md` | | |\n' "$m" "$m"; } > "$co/.hadk/crosswalk.md"
+  rc=0; python3 -I check-docs.py "$co" --freeze-adr > "$tmp/co.txt" 2>&1 || rc=$?
+  python3 -I hadk.py anchors "$co" --write > "$tmp/co-a.txt" 2>&1 || echo anchors-failed >> "$tmp/co.txt"
+  expect "crosswalk: a path leaving docs/ ($m) — FAIL, nothing written outside" "[ $rc -eq 1 ] && [ \$(grep -c 'leaves docs/' \"$tmp/co.txt\") -eq 2 ] && ! grep -q anchors-failed \"$tmp/co.txt\" && [ ! -e \"$tmp/co/out/adr-hashes.json\" ] && cmp -s \"$tmp/co/out/req.md\" \"$tmp/co/req.orig\""
+done
 expect "crosswalk: a custom path to the decision index is read" "! (python3 -I check-docs.py \"$g21\" --gate A --target platform; true) | has 'decisions.index/decisions.md'"
 
 # ── 3.0: languages, anchors, packs, templates

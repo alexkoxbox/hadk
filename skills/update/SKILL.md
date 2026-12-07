@@ -19,7 +19,7 @@ Talk to the owner in the project's interaction language.
 3. **Proposals** — one `AskUserQuestion` with `multiSelect` "What shall I do now?", only the proposals that apply to
    this project (up to 4, the safest first; the rest in the next menu); nothing is done without being selected:
    - "activation block outdated" in the report (any version — the block changes with the core) →
-     `python3 -I "${CLAUDE_PLUGIN_ROOT}/tools/hadk.py" init <path>`: refreshes only the block in AGENTS.md/CLAUDE.md,
+     `python3 -I "${CLAUDE_PLUGIN_ROOT}/tools/hadk.py" init "<path>"`: refreshes only the block in AGENTS.md/CLAUDE.md,
      settings untouched; the safest — first in the menu;
    - an outdated ID → `hadk.py unset <old>` + `hadk.py set <new> …` with the same reason;
    - tailoring that is no longer needed (issue closed) — `unset`; the journal entry → "done in <version>";

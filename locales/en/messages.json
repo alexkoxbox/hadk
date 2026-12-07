@@ -58,6 +58,7 @@
   "candidates.verdict-invalid": "verdict '{verdict}' is not include / footprint-only / reject",
   "cells.empty": "empty or placeholder: {columns}",
   "crosswalk.missing": "no crosswalk (/hw:init) — a gate without it is NO-GO",
+  "crosswalk.outside-docs": "the crosswalk path {path} leaves docs/ — keep the file inside; {default} is used meanwhile",
   "crosswalk.folder-is-file": "the crosswalk maps this folder to a file {path} — give a folder; {default} is used meanwhile",
   "decisions.adr-not-indexed": "accepted ADR is not referenced by any row of the decision index",
   "decisions.amendment-target-unknown": "amendment to a decision that is not in the index",

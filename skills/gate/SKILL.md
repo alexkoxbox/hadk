@@ -19,10 +19,10 @@ write the report in its document language; keep rule IDs, message IDs and status
    being worked on. Not a project (e.g. a workspace root) → candidates from `hadk.py doctor`: one — take it and say
    so in one line; several — an `AskUserQuestion` menu "Which project?" (up to 4, the one the recent work touched
    first); none — "HADK is not connected here — `/hw:init`".
-2. **Rules.** `python3 -I "${CLAUDE_PLUGIN_ROOT}/tools/hadk.py" show <project> --md` — the snapshot for the report.
+2. **Rules.** `python3 -I "${CLAUDE_PLUGIN_ROOT}/tools/hadk.py" show "<project>" --md` — the snapshot for the report.
    Broken settings → NO-GO.
 3. **Which gate.** The normal call is a bare `/hw:gate`; letters and targets in the arguments are only a shortcut.
-   - Options: `python3 -I "${CLAUDE_PLUGIN_ROOT}/tools/hadk.py" gates <project> --json` — only the gates and targets
+   - Options: `python3 -I "${CLAUDE_PLUGIN_ROOT}/tools/hadk.py" gates "<project>" --json` — only the gates and targets
      that apply (scope, layer, tailoring); never offer anything outside this list.
    - **Arguments given** (`A`, `B pcb`, …) — take them; a gate that needs a target and has none, or a choice outside
      the list → the menu below.
@@ -42,15 +42,15 @@ write the report in its document language; keep rule IDs, message IDs and status
      have no target; A, B and E do (E — `release`); an advisory gate carries `--advisory`.
 4. **Baseline.** The exact source of the target (EDA snapshot) — from the owner or the crosswalk, never "the latest
    by date". For B and E:
-   `python3 -I "${CLAUDE_PLUGIN_ROOT}/tools/manifest.py" create --target <t> --snapshot <source> --role gerber=… --role drill=… --role bom=… --out <project>/docs/audit/manifest-<t>-YYYY-MM-DD.json [--prev <previous>]`
+   `python3 -I "${CLAUDE_PLUGIN_ROOT}/tools/manifest.py" create --target <t> --snapshot "<source>" --role gerber=… --role drill=… --role bom=… --out "<project>/docs/audit/manifest-<t>-YYYY-MM-DD.json" [--prev <previous>]`
    (roles: pcb — gerber, drill, bom; panel — panel; case — cad; E — `--target release` with roles bom (production),
    instructions, test-records; `fw` — fw-binary, `lock` — fw-binary and lock-config, both without a snapshot, with
    `--meta source_rev=… --meta toolchain=… --meta hw_rev=…`).
 5. **Validators** (strict: exit ≠ 0 on any FAIL/MISSING; rule modes apply by themselves):
-   - `python3 -I "${CLAUDE_PLUGIN_ROOT}/tools/check-docs.py" <project> --gate <X> [--target <t>] [--snapshot <snapshot>] [--manifest <json>]`
+   - `python3 -I "${CLAUDE_PLUGIN_ROOT}/tools/check-docs.py" "<project>" --gate <X> [--target <t>] [--snapshot "<snapshot>"] [--manifest <json>]`
      (`--target` exactly as in the chosen option; none for C and D)
      (for B/pcb with an MCU/FPGA the snapshot — or `docs/audit/pin-nets.csv` — is needed for the pinmap check too)
-   - for B and EasyEDA Pro: `python3 -I "${CLAUDE_PLUGIN_ROOT}/tools/easyeda/audit.py" facts <snapshot> --out <project>/docs/audit`
+   - for B and EasyEDA Pro: `python3 -I "${CLAUDE_PLUGIN_ROOT}/tools/easyeda/audit.py" facts "<snapshot>" --out "<project>/docs/audit"`
      (several designs/boards — `--design` / `--pcb` here and in `check-docs.py --snapshot`).
    A non-zero exit, an exception or a missing CSV = MISSING; recommending GO with any FAIL/MISSING of a non-advisory
    gate is forbidden.

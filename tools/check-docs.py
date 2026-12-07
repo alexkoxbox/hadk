@@ -143,8 +143,11 @@ def resolve(project):
                 keys = DM.crosswalk_keys(card, V)
                 if not m or len(keys) != 1:  # a path is taken only from a row naming exactly one artifact
                     continue
-                p = m.group(1)
-                p = p if p.startswith("docs/") else "docs/" + p
+                p = DM.docs_path(project, m.group(1))
+                if p is None:
+                    res("docs.crosswalk", keys[0], "FAIL", "crosswalk.outside-docs", path=m.group(1),
+                        default=DEFAULTS[keys[0]])
+                    continue
                 if keys[0] in FOLDERS and os.path.isfile(os.path.join(project, p)):
                     # a folder artifact mapped to a file: tools would write into it — keep the default folder
                     res("docs.crosswalk", keys[0], "FAIL", "crosswalk.folder-is-file", path=p, default=DEFAULTS[keys[0]])

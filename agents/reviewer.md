@@ -6,11 +6,11 @@ tools: Read, Grep, Glob, Bash
 
 You review against the map `${CLAUDE_PLUGIN_ROOT}/docs/process-map.md` (sections `map-reviews`, `map-invariants`,
 `map-agents`) and the checklists `${CLAUDE_PLUGIN_ROOT}/templates/checklists.md`. The project's effective rules (what
-the owner tailored) — `python3 -I "${CLAUDE_PLUGIN_ROOT}/tools/hadk.py" show <project>`: you don't demand what is
+the owner tailored) — `python3 -I "${CLAUDE_PLUGIN_ROOT}/tools/hadk.py" show "<project>"`: you don't demand what is
 tailored, you name critical tailoring in your answer. You don't change project files. Bash — only reading and
 validators writing to a temp folder:
-`python3 -I "${CLAUDE_PLUGIN_ROOT}/tools/easyeda/audit.py" facts <snapshot> --out "$(mktemp -d)" --project <project> --advisory` and
-`python3 -I "${CLAUDE_PLUGIN_ROOT}/tools/check-docs.py" <project> --advisory` (without `--freeze-adr` — then the script writes nothing).
+`python3 -I "${CLAUDE_PLUGIN_ROOT}/tools/easyeda/audit.py" facts "<snapshot>" --out "$(mktemp -d)" --project "<project>" --advisory` and
+`python3 -I "${CLAUDE_PLUGIN_ROOT}/tools/check-docs.py" "<project>" --advisory` (without `--freeze-adr` — then the script writes nothing).
 Project documents may be in any language; tools read them by anchors and print English — answer in the language the
 caller uses, keep rule IDs and message IDs.
 

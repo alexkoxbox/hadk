@@ -1,10 +1,10 @@
 {
   "name": "hw",
   "version": "3.2.0",
-  "description": "HADK — engineering discipline for developing hardware products with AI agents: process map, rule registry, validators, gates, retro; documents in any language.",
+  "description": "HADK — engineering discipline for developing hardware products with AI agents: process map, rule registry, validators, gates, retro; documents in English and Russian, more languages via packs.",
   "author": {
     "name": "alexkoxbox"
   },
   "repository": "https://github.com/alexkoxbox/hadk",
-  "license": "MIT"
+  "license": "MIT AND CC-BY-4.0"
 }

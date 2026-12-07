@@ -528,6 +528,15 @@ def crosswalk_path(project):
     return p if os.path.exists(p) else os.path.join(project, "docs", "process-crosswalk.md")  # 1.x path
 
 
+def docs_path(project, p):
+    """Crosswalk path → project-relative path under docs/, or None when it leaves docs/ (`..`, a symlink)."""
+    p = os.path.normpath(p if p.startswith("docs/") else "docs/" + p)
+    base = os.path.realpath(os.path.join(project, "docs"))
+    real = os.path.realpath(os.path.join(project, p))
+    inside = p.startswith("docs" + os.sep) and real.startswith(base + os.sep)
+    return p if inside else None
+
+
 def project_docs(project, v):
     """{key: absolute path} — defaults overridden by the crosswalk (a row naming exactly one artifact)."""
     paths = dict(DEFAULTS)
@@ -538,8 +547,7 @@ def project_docs(project, v):
                 m = re.search(r"`([^`]+)`", r.get("cw.project", ""))
                 keys = crosswalk_keys(r.get("cw.map", ""), v)
                 if m and len(keys) == 1:
-                    p = m.group(1)
-                    paths[keys[0]] = p if p.startswith("docs/") else "docs/" + p
+                    paths[keys[0]] = docs_path(project, m.group(1)) or paths[keys[0]]
     return {k: os.path.join(project, p) for k, p in paths.items()}
 
 

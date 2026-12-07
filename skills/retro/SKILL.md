@@ -33,7 +33,7 @@ Don't go through the whole conversation; don't record old things again.
    Phase — from `.hadk/crosswalk.md`, none — "—".
 2. Analysis: type (escaped defect / noise / friction / gap / wish); what is affected — a **rule ID** from the
    registry (or a file of the map/template/skill if there is no rule); scope; a concrete change.
-   - **Locally** (project): `python3 -I "${CLAUDE_PLUGIN_ROOT}/tools/hadk.py" set <rule> <relax|off> --reason "<short>" --ref PF-NNN`
+   - **Locally** (project): `python3 -I "${CLAUDE_PLUGIN_ROOT}/tools/hadk.py" set <rule> <relax|off> --reason '<short>' --ref PF-NNN`
      (`unset` — undo). For the whole workspace — with `--workshop`; the reference then points to the workspace journal.
    - **Globally** (core) — a public issue, only in three steps:
      1. a local draft in English: what, why, a proposal, a minimal reproduction;

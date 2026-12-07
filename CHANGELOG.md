@@ -24,6 +24,10 @@
 - Reference design: an optional block and a deviations table in `vision.md` §2, asked first in the interview; only
   deviations are discussed, inherited interfaces and requirements are still recorded; "reusing a proven circuit" refers to it
   and keeps the checks for errata, Safety and the invariants.
+- A crosswalk path that leaves `docs/` (`..`, a symlink) is a FAIL of `docs.crosswalk` and the default is used — before,
+  `--freeze-adr` and `anchors --write` could write outside the project.
+- Skills quote paths in commands; a GitHub Release is published only after the tests pass on its tag; the plugin
+  manifest names both licenses and the bundled document languages.
 - CI: tests no longer pipe into `grep -q` under `pipefail` (random broken-pipe failures); the Ubuntu runner is pinned to
   24.04, which still has Python 3.9.
 - `docs/case-study.md` is now a list of generalized examples of possible problems; the handbook states its origin.
