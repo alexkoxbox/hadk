@@ -4,77 +4,109 @@
   <img src="assets/hadk-banner.svg" alt="HADK (Hardware Agentic Discipline Kit). Design the device, not just the schematic." width="100%">
 </p>
 
-[![version](https://img.shields.io/badge/version-3.1.0-blue.svg)](CHANGELOG.md)
+[![version](https://img.shields.io/badge/version-3.2.0-blue.svg)](CHANGELOG.md)
 [![tests](https://github.com/alexkoxbox/hadk/actions/workflows/test.yml/badge.svg)](https://github.com/alexkoxbox/hadk/actions/workflows/test.yml)
 [![code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 [![docs: CC BY 4.0](https://img.shields.io/badge/docs-CC%20BY%204.0-lightgrey.svg)](LICENSE-docs.md)
 
-An engineering discipline for developing hardware products **by one person or a small team together with AI agents**
-(Claude Code as the executor, Codex or a second agent as an independent reviewer). It installs as the **Claude Code
-plugin `hw`**: in your folders only `.hadk/` with settings appears, plus a short block in the project's `AGENTS.md`.
+HADK is an engineering process for building hardware **alone or in a small team, together with AI agents**. It installs
+as a Claude Code plugin. You and the agent keep a set of Markdown documents about the device (templates included); HADK
+cross-checks them and has the agent run a review, a **gate**, before the steps you cannot undo: ordering a board,
+burning fuses, the first power-on.
 
-> **Status: early.** Field use so far is one connected project, and no gate has ended in GO on a real device yet. The
-> range of domains and scales below is the design goal, not field validation. Feedback is welcome — open an issue.
+**Why.** AI agents and a process borrowed from software can give you a working circuit and still an awkward device:
+forgotten connectors, loose wiring, a lid that does not close, no test points, reversed parts
+([examples](docs/case-study.md)). HADK is built to surface these before you order or power on, and "verified" in it
+always means evidence, not agreement.
 
-The kit was born from practice: a process carried over from software (vision, features, ADRs, roadmap, reviews) can
-produce a working circuit and still an awkward device — forgotten connectors, loose wiring, a lid that does not close,
-no test points, reversed parts. Examples — [docs/case-study.md](docs/case-study.md). The kit is designed to close that gap:
-**design the device, not just the schematic**, and "verified" always means objective evidence.
-
-Why and where it is going — [MANIFESTO.md](MANIFESTO.md): a platform for developing hardware products of any type,
-domain and scale — analog, PCB, enclosure and mechanics, MCU/DSP/FPGA firmware, algorithms — absorbing practices from
-every engineering discipline.
-
-> [!IMPORTANT]
-> **Built for Claude Code.** The full experience — `/hw:*` commands, menus, the session status line and the ADR guard
-> hook — comes from the Claude Code plugin `hw`.
-> **Codex and other agents: the core works, the integration is manual.** The process map, templates and every tool
-> (`tools/hadk.py`, `tools/check-docs.py`, `tools/manifest.py`, the EDA audit) are plain documents and Python scripts
-> that any agent or a person can run; there is no plugin, no slash commands and no hooks for them yet.
-> See [Agent support](#agent-support).
-
-## How it works
-
-- **Process map** — phases 0–8, gates A–E before irreversible steps (committing to a platform, ordering a
-  PCB/panel/enclosure, one-time chip operations, releasing firmware, the first power-on), a firmware track,
-  invariants (pairs, footprint from stock, assembly only from the register, polarity by pad nets).
-- **Rule registry** — everything checkable has a permanent ID (`icd.svc`, `audit.polarity`, `gate.b`…). Projects and
-  workspaces tailor rules in their settings with a reason: `on` / `relax` / `off`. Tailoring a critical rule shows in
-  every gate.
-- **Scope** — `pcb`, `enclosure`, `mechanical`, `mcu`, `fpga`, `algorithm`, `connectivity`: rules that don't apply are
-  N/A with a reason, not switched off.
-- **Validators** read documents and the EDA snapshot themselves: "the vision says 2 outputs, the ICD has 1" → FAIL;
-  "ok" without evidence → not PASS. Every result carries a rule ID and a message ID.
-- **Any language.** The core is English; your documents can be in your language — tools read them by invisible
-  anchors (`<!-- hadk:table=icd.port -->`), templates come in every bundled language (English, Russian), the agent
-  talks to you in yours.
-- **The process switches on by a project marker** (`.hadk/process.json`): in a workspace root and outside projects
-  (docs, library, brainstorming) there is no process.
-- **The core updates, local settings stay**: new rules in an old project only hint until you accept them.
-
-## Commands
-
-| Command | What it does |
-|---|---|
-| `/hw:init` | Connect a project: `.hadk/` (settings, journal, crosswalk), scope and languages, activation block in `CLAUDE.md`/`AGENTS.md` |
-| `/hw:interview` | The owner's design interview (phases 0–2): verbatim capture, synthesis into vision, frames, hypotheses, backlog |
-| `/hw:gate` | A gate before an irreversible step: offers the gates that apply to your project as a menu (A/platform, A/schematic, B/pcb·panel·case·lock·fw, C, D, E), then rules snapshot, baseline, validators, two independent reviews, report; the owner decides |
-| `/hw:retro` | A process remark in your own words ("useless", "relax it", "not caught") → journal → change; without text — record what was said or offer a triage; `review` — triage the backlog of remarks |
-| `/hw:update` | After a core update: what's new, outdated rule names, new rules as hints, migration steps |
-
-Reviewer agent — `hw:reviewer`. All commands work without parameters: options are offered as menus; arguments (a path, a gate letter and target, a zone, your remark) are optional shortcuts.
+> [!NOTE]
+> **Status: early.** Field use so far is one connected project, and no gate has ended in GO on a real device yet. Support
+> for every product type, from analog boards to FPGA and algorithms, is the design goal, not field validation. Feedback
+> is welcome: open an issue.
 
 ## Install
 
-In Claude Code (once per machine):
+In Claude Code, once per machine:
 
 ```
 /plugin marketplace add alexkoxbox/hadk
 /plugin install hw@hadk
 ```
 
-A new session → in the project folder `/hw:init`. Next — [ADOPTING.md](ADOPTING.md). Requirements: Python 3.9+
-(on macOS — from the Xcode Command Line Tools), no dependencies; Codex CLI — optional.
+Start a new session in your project folder and run `/hw:init`. It adds a `.hadk/` folder with settings and a short block
+in the project's `CLAUDE.md` or `AGENTS.md`. Next steps: [ADOPTING.md](ADOPTING.md).
+
+Before you install:
+
+- **Requirements:** macOS or Linux (Windows is untested) and Python 3.9+, which on macOS comes with the Xcode Command Line
+  Tools. No other dependencies.
+- **Hooks:** the plugin adds two small hooks that start in every Claude Code session on the machine. Outside a HADK
+  project they exit silently; they never use the network.
+- **Permissions:** Claude Code will ask before running the kit's scripts. [ADOPTING.md](ADOPTING.md) shows how to allow
+  them one by one; do not allow all of `python3`.
+- **Another agent?** See [Agent support](#agent-support).
+
+## What a check looks like
+
+Before schematic capture, the validator compares the vision, the interface document and the requirements. This is real
+output, shortened, from a test project in this repository (run it from a clone):
+
+```
+$ python3 -I tools/check-docs.py tools/tests/fixture-en --gate A --target schematic
+
+  FAIL    icd.port/PORT/PORT-03: empty or placeholder: Connector MPN
+  FAIL    icd.vision/vision/out: vision says 2, the ICD has 1
+  FAIL    req.refs/PORT-04→REQ-IO-099: not in requirements
+  MISSING docs.presence/architecture: no docs/architecture.md
+  ...
+
+RESULT: OPEN (12 FAIL/MISSING)
+```
+
+The device was meant to have two outputs, and the interface document (ICD) lists one. Here it costs a line of text; after
+the order it can cost a new board.
+
+## How it works
+
+The process runs in phases from idea to production. **Gates** stand only before steps that are expensive or impossible
+to undo:
+
+| Gate | Before |
+|---|---|
+| **A** | committing to an MCU/DSP/FPGA platform (if there is one); starting the schematic |
+| **B** | ordering a PCB, panel or enclosure; one-time chip operations; releasing firmware |
+| **C** | the first power-on |
+| **D** | accepting the prototype: putting it into use, revising it or moving to production |
+| **E** | repeat builds or sale (production projects only) |
+
+- **You decide.** At a gate the agent collects evidence, runs the validators, gets an independent review from a second
+  agent or model (two reviews where mistakes cost most) and recommends. GO or NO-GO is yours.
+- **Hardware rules, not generic advice.** Paired channels are compared net by net, footprints are checked against the
+  real parts, assembly follows one register of parts, and polarity is checked by pad nets, not by the symbol.
+- **Only what applies.** You state what the product consists of (`pcb`, `enclosure`, `mechanical`, `mcu`, `fpga`,
+  `algorithm`, `connectivity`); rules for the rest do not apply.
+- **Rules can be relaxed, visibly.** Each rule has a permanent ID and can be relaxed or switched off with a reason.
+  Changes to critical rules show up at every gate.
+- **Your language.** The core is English; templates and document checks come in English and Russian, and another
+  language is a translation pack, not code. Keep the `<!-- hadk:... -->` comments in documents: the tools read by them.
+- **Safe updates.** Your settings stay, and new rules are only hints until you accept them.
+
+Board facts are extracted from an exported EasyEDA Pro snapshot (`.epro2`); measurements and judgments stay manual. For
+other EDA tools the same tables are filled in by hand for now. The full process is in the [process map](docs/process-map.md).
+
+## Commands
+
+Unfamiliar terms are in the [glossary](docs/glossary.md).
+
+| Command | What it does |
+|---|---|
+| `/hw:init` | Connect a project: `.hadk/` (settings, journal, crosswalk), scope and languages, activation block in `CLAUDE.md`/`AGENTS.md` |
+| `/hw:interview` | The owner's design interview (phases 0–2): verbatim capture, synthesis into vision, frames, hypotheses, backlog |
+| `/hw:gate` | A gate before an irreversible step: offers the gates that apply to your project as a menu (A/platform, A/schematic, B/pcb·panel·case·lock·fw, C, D, E), then rules snapshot, baseline, validators, independent review, report; the owner decides |
+| `/hw:retro` | A process remark in your own words ("useless", "relax it", "not caught") → journal → change; without text — record what was said or offer a triage; `review` — triage the backlog of remarks. Nothing is posted publicly without your explicit "yes" |
+| `/hw:update` | After a core update: what's new, outdated rule names, new rules as hints, migration steps |
+
+Reviewer agent — `hw:reviewer`. All commands work without parameters: options are offered as menus; arguments (a path, a gate letter and target, a zone, your remark) are optional shortcuts.
 
 <a id="agent-support"></a>
 ## Agent support
@@ -100,27 +132,20 @@ python3 -I <kit>/tools/check-docs.py <project> --gate A --target schematic
 
 A Codex plugin is not planned before there is demand — open an issue if you need it.
 
-## What is where
+## Documentation
 
-| Path | What |
+| Read | To learn |
 |---|---|
-| [MANIFESTO.md](MANIFESTO.md) | Mission and principles of the platform, where its practices come from |
-| [AGENTS.md](AGENTS.md) | Orientation for agents studying or changing the repository: modules, contracts, checks |
-| [docs/process-map.md](docs/process-map.md) | **Process map**: principles, layers and scope, phases and gates, disciplines and DfX, invariants, agent roles, enforcement, improving the process |
-| [docs/architecture.md](docs/architecture.md) | **Core architecture**: plugin, levels core → workspace → project, registry and resolver, activation, versions, languages, validator contract |
-| [docs/glossary.md](docs/glossary.md) | Terms (owner, objective evidence, tailoring, gates A–E, baseline…) with their standard sources |
-| [rules/](rules/) | `registry.json` — rule registry; `compat.json` — ID renames/removals between versions |
-| [schema/](schema/), [locales/](locales/) | Document structure (tables, columns, anchors) and language packs (`en` messages; `ru` pack, strings, templates, legacy 2.x vocabulary) |
-| [skills/](skills/), [agents/](agents/), [hooks/](hooks/) | Skills `init`, `gate`, `interview`, `retro`, `update`; agent `reviewer`; hooks (session status, ADR guard) |
-| [tools/](tools/README.md) | Resolver, CLI `hadk.py`, validators `check-docs.py`, `manifest.py`, `easyeda/audit.py`, document model, template generator, hooks, tests |
-| [templates/](templates/) | Vision (with frames), requirements, architecture (with the HW/SW boundary), ICD, pinmap, register, candidates, features, decision index, evaluation log, ADR, review, checklists, test plan, as-built, backlog, crosswalk, feedback journal; sources in `templates/src/` |
-| [docs/case-study.md](docs/case-study.md) | Examples of possible problems → which mechanism catches them |
-| [docs/codex-advisor.md](docs/codex-advisor.md) | Protocol for Codex as an independent advisor and reviewer |
-| [docs/sources/handbook.md](docs/sources/handbook.md) | A full handbook on engineering development of a device — one source of the map |
-| [CONTRIBUTING.md](CONTRIBUTING.md), [CHANGELOG.md](CHANGELOG.md), [VERSION](VERSION) | How to contribute, version history |
+| [ADOPTING.md](ADOPTING.md) | How to connect a new or existing project, step by step |
+| [docs/process-map.md](docs/process-map.md) | The process itself: phases, gates, checks, agent roles |
+| [docs/case-study.md](docs/case-study.md) | Typical problems and the mechanism meant to catch each |
+| [docs/glossary.md](docs/glossary.md) | Terms and the standards they come from |
+| [docs/sources/handbook.md](docs/sources/handbook.md) | A long handbook on device development, one source of the map |
+| [MANIFESTO.md](MANIFESTO.md) | Principles and where the project is going |
+| [docs/architecture.md](docs/architecture.md), [tools/README.md](tools/README.md) | How the core and its tools are built |
+| [CONTRIBUTING.md](CONTRIBUTING.md), [AGENTS.md](AGENTS.md) | How to contribute; orientation for agents changing this repository |
+| [CHANGELOG.md](CHANGELOG.md) | Version history |
 
-## Language and license
+## License
 
-The core is English; machine IDs, file names, columns and commands are ASCII. Project documents — in any language
-with a pack (bundled: English, Russian; a new language is a pack, not code — `docs/architecture.md`, "Language").
-Code — MIT ([LICENSE](LICENSE)), documents and templates — CC BY 4.0 ([LICENSE-docs.md](LICENSE-docs.md)).
+Code is MIT ([LICENSE](LICENSE)); documents and templates are CC BY 4.0 ([LICENSE-docs.md](LICENSE-docs.md)).

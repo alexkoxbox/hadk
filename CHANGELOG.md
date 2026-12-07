@@ -1,7 +1,9 @@
 # Changes
 
-## Unreleased
+## 3.2.0 — 2026-12-07
 
+- README rewritten for a first-time reader: install and what to know before it, a real check output, the gates as a table,
+  what stays manual. New banner, logo, small icon and social preview in `assets/`.
 - `check-docs.py`: a folder artifact (`audit/`, `as-built/`) mapped in the crosswalk to a file is a FAIL of
   `docs.crosswalk` with a clear message, and the default folder is used — before, `--freeze-adr` crashed with
   `FileExistsError` (field remark: the tool could not freeze an ADR).

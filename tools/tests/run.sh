@@ -418,7 +418,7 @@ for root,dirs,files in os.walk(k):
     for f in files:
         p=os.path.relpath(os.path.join(root,f),k)
         if p.startswith(allow) or f=='.DS_Store': continue
-        s=p+open(os.path.join(root,f),encoding='utf-8',errors='ignore').read()
+        s=p if f.endswith('.png') else p+open(os.path.join(root,f),encoding='utf-8',errors='ignore').read()  # images: the name only
         if re.search('['+chr(0x400)+'-'+chr(0x52F)+']|'+chr(92)*2+'u0(4[0-9a-fA-F]|5[0-2])[0-9a-fA-F]',s): bad.append(p)
 assert not bad, bad
 PY"
